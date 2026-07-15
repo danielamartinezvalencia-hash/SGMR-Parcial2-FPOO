@@ -29,7 +29,7 @@ Controlador -> agrega/administra N Recurso* y N Mision* (dueño real de la memor
 * **Recurso**: clase base abstracta. Declara `ejecutarAccion()` como método virtual puro, lo que obliga a cada tipo concreto a implementar su propio comportamiento (polimorfismo).  
 * **Vehiculo / Personal**: clases intermedias abstractas que agregan atributos comunes (placa/capacidad y especialidad respectivamente).  
 * **Ambulancia, Helicoptero, Medico, Rescatista**: clases concretas, cada una implementa `ejecutarAccion()` con su salida particular.  
-* **Mision**: contiene un arreglo dinámico `Recurso** recursosAsignados`. Al ejecutar la misión, recorre el arreglo e invoca `ejecutarAccion()` sobre cada elemento vía el puntero a la clase base (polimorfismo en tiempo de ejecución gracias a `virtual`).  
+* **Mision**: contiene un arreglo dinámico `Recurso** recursosAsignados`. Al ejecutar la misión, recorre el arreglo e invoca `ejecutarAccion()` sobre cada elemento vía el puntero a la clase base (polimorfismo en tiempo de ejecución gracias a `virtual`). Al completarse, la misión pasa a estado **Completada** y libera sus recursos (vuelven a quedar disponibles para nuevas misiones); una misión completada no admite más recursos ni puede re-ejecutarse.  
 * **Controlador**: única clase instanciada por `main.cpp`. Contiene el ciclo de menú y dos arreglos dinámicos generales (`Recurso** listaRecursos`, `Mision** listaMisiones`) que crecen manualmente (capacidad duplicada) sin usar `std::vector` ni otras colecciones de alto nivel.
 
 ### **Propiedad de la memoria (importante para evitar doble liberación)**
@@ -68,5 +68,5 @@ Esto permite probar de inmediato las opciones 1, 4 y 5 del menú sin registrar d
 
 ## **Diagrama de clases (UML)**
 
-Ver `docs/diagrama clases.svg` (o el enlace entregado en el PDF de entrega).
+Ver `docs/diagrama_clases.svg` (o el enlace entregado en el PDF de entrega).
 

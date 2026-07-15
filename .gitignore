@@ -1,0 +1,12 @@
+# Binarios y archivos de compilacion
+*.o
+*.obj
+*.exe
+sgmr
+sgmr_asan
+
+# Archivos de IDE / sistema
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
