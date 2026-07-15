@@ -24,6 +24,7 @@ private:
     Recurso** recursosAsignados; // arreglo dinamico de punteros (Heap)
     int numRecursos;
     int capacidad;
+    bool completada; // true cuando la mision ya fue ejecutada
 
     void redimensionar();
 
@@ -38,6 +39,7 @@ public:
     string getId() const;
     string getZona() const;
     int getNumRecursos() const;
+    bool isCompletada() const;
 };
 
 #endif

@@ -200,7 +200,12 @@ void Controlador::opcionRegistrarRecurso() {
             cout << "Placa: ";
             getline(cin, placa);
             cout << "Capacidad (num. pacientes): ";
-            cin >> capacidad;
+            if (!(cin >> capacidad) || capacidad <= 0) {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "Capacidad invalida. Registro cancelado." << endl;
+                return;
+            }
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             string id = "AMB-" + to_string(++contadorId);
             nuevo = new Ambulancia(id, nombre, placa, capacidad);
@@ -214,7 +219,12 @@ void Controlador::opcionRegistrarRecurso() {
             cout << "Placa/Matricula: ";
             getline(cin, placa);
             cout << "Capacidad (num. pasajeros): ";
-            cin >> capacidad;
+            if (!(cin >> capacidad) || capacidad <= 0) {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "Capacidad invalida. Registro cancelado." << endl;
+                return;
+            }
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             string id = "HEL-" + to_string(++contadorId);
             nuevo = new Helicoptero(id, nombre, placa, capacidad);
@@ -280,6 +290,11 @@ void Controlador::opcionAsignarRecurso() {
     Mision* mision = buscarMisionPorId(idMision);
     if (mision == nullptr) {
         cout << "Mision no encontrada." << endl;
+        return;
+    }
+    if (mision->isCompletada()) {
+        cout << "La mision [" << mision->getId()
+             << "] ya fue completada; no admite nuevos recursos." << endl;
         return;
     }
 
